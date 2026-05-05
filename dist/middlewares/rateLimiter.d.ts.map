@@ -1,0 +1,1 @@
+{"version":3,"file":"rateLimiter.d.ts","sourceRoot":"","sources":["../../src/middlewares/rateLimiter.ts"],"names":[],"mappings":"AAMA,eAAO,MAAM,iBAAiB,GAC5B,WAAU,MAAkC,EAC5C,cAAa,MAAqC,EAClD,eAAe,CAAC,GAAG,EAAE,GAAG,KAAK,MAAM,yDAgBpC,CAAC;AAGF,eAAO,MAAM,eAAe,sDAK1B,CAAC;AAGH,eAAO,MAAM,cAAc,sDAI1B,CAAC;AAGF,eAAO,MAAM,cAAc,sDAAsF,CAAC;AAGlH,eAAO,MAAM,aAAa,sDAAsF,CAAC"}

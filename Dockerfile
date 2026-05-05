@@ -1,25 +1,33 @@
-FROM node:18-alpine
+FROM node:18-alpine AS builder
 
 WORKDIR /app
 
-# Copy package files
+# Install all dependencies needed to compile TypeScript
 COPY package*.json ./
+RUN npm ci
 
-# Install dependencies
-RUN npm ci --only=production
+# Copy source and build the application
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
 
-# Copy built application
-COPY dist ./dist
+FROM node:18-alpine AS runner
+
+WORKDIR /app
+
+# Install only runtime dependencies
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+# Copy compiled output from the build stage
+COPY --from=builder /app/dist ./dist
 
 # Create necessary directories
 RUN mkdir -p uploads logs
 
-# Expose port
 EXPOSE 5000
 
-# Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD node -e "require('http').get('http://localhost:5000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
 
-# Start application
 CMD ["node", "dist/server.js"]
