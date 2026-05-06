@@ -5,11 +5,6 @@ export declare const config: {
     frontendUrl: string;
     mongoUri: string;
     mongoTestUri: string;
-    redis: {
-        host: string;
-        port: number;
-        password: string | undefined;
-    };
     jwt: {
         secret: string;
         refreshSecret: string;

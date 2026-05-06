@@ -1,9 +1,8 @@
 import config from './config';
 import logger from './config/logger';
 import { connectDatabase, disconnectDatabase } from './database';
-import { initializeRedis, closeRedis } from './config/redis';
-import { initializeQueues, closeQueues } from './queues/jobQueue';
 import { ensureUploadDir } from './utils/fileUtils';
+import createApp from './app';
 
 const startServer = async () => {
   try {
@@ -13,14 +12,7 @@ const startServer = async () => {
     // Connect to MongoDB
     await connectDatabase();
 
-    // Initialize Redis
-    await initializeRedis();
-
-    // Initialize queues
-    await initializeQueues();
-
     // Create Express app
-    const { default: createApp } = await import('./app');
     const app = createApp();
 
     // Start server
@@ -34,8 +26,6 @@ const startServer = async () => {
 
       server.close(async () => {
         try {
-          await closeQueues();
-          await closeRedis();
           await disconnectDatabase();
           logger.info('Graceful shutdown completed');
           process.exit(0);

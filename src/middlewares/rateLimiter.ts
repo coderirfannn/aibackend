@@ -1,21 +1,18 @@
 import rateLimit from 'express-rate-limit';
-import RedisStore from 'rate-limit-redis';
-import { getRedisClient } from '../config/redis';
 import config from '../config';
+
+type RateLimitRequest = {
+  userId?: string;
+  ip?: string;
+};
 
 // Generic rate limiter
 export const createRateLimiter = (
   windowMs: number = config.rateLimit.windowMs,
   maxRequests: number = config.rateLimit.maxRequests,
-  keyGenerator?: (req: any) => string
+  keyGenerator?: (req: RateLimitRequest) => string
 ) => {
   return rateLimit({
-    store: new RedisStore({
-      sendCommand: async (...args: string[]) => {
-        return (getRedisClient() as any).sendCommand(args);
-      },
-      prefix: 'rl:',
-    }),
     windowMs,
     max: maxRequests,
     keyGenerator: keyGenerator || ((req) => req.userId || req.ip || 'anonymous'),

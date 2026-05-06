@@ -13,13 +13,6 @@ export const config = {
   mongoUri: process.env.MONGODB_URI || 'mongodb://localhost:27017/aisolver',
   mongoTestUri: process.env.MONGODB_TEST_URI || 'mongodb://localhost:27017/aisolver_test',
 
-  // Redis
-  redis: {
-    host: process.env.REDIS_HOST || 'localhost',
-    port: parseInt(process.env.REDIS_PORT || '6379', 10),
-    password: process.env.REDIS_PASSWORD || undefined,
-  },
-
   // JWT
   jwt: {
     secret: process.env.JWT_SECRET || 'default-secret-change-in-production',
